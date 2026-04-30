@@ -4,587 +4,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sebi Codex - The Truth They Don't Want You to Know</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>The Sebi Codex - Ancient Alkaline Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-–self-blue: #4FB3F6;
-–sofi-blue: #00A8E1;
-–capital-red: #DB2F27;
-–adp-red: #D52B1E;
-–verizon-red: #EE0000;
-–verizon-yellow: #FFD200;
-–glass-bg: rgba(255, 255, 255, 0.08);
-–glass-border: rgba(255, 255, 255, 0.15);
-–text: #ffffff;
-–text-dim: rgba(255, 255, 255, 0.75);
 }
 
 body {
-font-family: ‘DM Sans’, sans-serif;
-background: linear-gradient(135deg, #0a0e1a 0%, #1a1535 25%, #0f1d2e 50%, #1a0f1e 75%, #0a0e1a 100%);
-background-size: 400% 400%;
-animation: gradientShift 20s ease infinite;
-color: var(–text);
+background: #1a1208;
+font-family: ‘Crimson Pro’, Georgia, serif;
 min-height: 100vh;
-perspective: 1500px;
-overflow-x: hidden;
 }
 
-@keyframes gradientShift {
-0%, 100% { background-position: 0% 50%; }
-50% { background-position: 100% 50%; }
+.root {
+min-height: 100vh;
+background: #0f0c07;
+background-image:
+radial-gradient(ellipse at 20% 20%, rgba(74, 56, 12, 0.3) 0%, transparent 60%),
+radial-gradient(ellipse at 80% 80%, rgba(40, 80, 30, 0.2) 0%, transparent 60%);
+padding: 40px 20px 80px;
+color: #e8dfc4;
 }
 
-/* 3D Floating orbs */
-.orb {
-position: fixed;
-border-radius: 50%;
-filter: blur(120px);
-opacity: 0.25;
-z-index: 0;
-animation: float3D 25s infinite ease-in-out;
-transform-style: preserve-3d;
+.scroll {
+max-width: 780px;
+margin: 0 auto;
+position: relative;
 }
 
-.orb-1 {
-width: 600px;
-height: 600px;
-background: radial-gradient(circle, var(–self-blue), var(–sofi-blue));
-top: -200px;
-left: -200px;
-animation-delay: 0s;
+.scroll-top, .scroll-bottom {
+height: 18px;
+background: linear-gradient(90deg, #3d2e0a, #8b6914, #c9a227, #8b6914, #3d2e0a);
+border-radius: 9px;
+box-shadow: 0 4px 20px rgba(201,162,39,0.3), inset 0 1px 0 rgba(255,220,100,0.4);
 }
 
-.orb-2 {
-width: 500px;
-height: 500px;
-background: radial-gradient(circle, var(–capital-red), var(–verizon-red));
-bottom: -150px;
-right: -150px;
-animation-delay: -8s;
+.scroll-body {
+background: linear-gradient(180deg, #1e1609 0%, #211a0b 50%, #1e1609 100%);
+border-left: 3px solid #3a2c08;
+border-right: 3px solid #3a2c08;
+padding: 50px 55px 55px;
+position: relative;
+overflow: hidden;
 }
 
-.orb-3 {
-width: 450px;
-height: 450px;
-background: radial-gradient(circle, var(–verizon-yellow), var(–adp-red));
+.scroll-body::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background-image:
+repeating-linear-gradient(
+0deg,
+transparent,
+transparent 28px,
+rgba(201,162,39,0.04) 28px,
+rgba(201,162,39,0.04) 29px
+);
+pointer-events: none;
+}
+
+.watermark {
+position: absolute;
 top: 50%;
 left: 50%;
 transform: translate(-50%, -50%);
-animation-delay: -15s;
+font-size: 180px;
+opacity: 0.025;
+font-family: ‘Playfair Display’, serif;
+pointer-events: none;
+color: #c9a227;
+white-space: nowrap;
 }
 
-@keyframes float3D {
-0%, 100% {
-transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
-}
-25% {
-transform: translate3d(100px, -100px, 200px) rotateX(15deg) rotateY(15deg) scale(1.1);
-}
-50% {
-transform: translate3d(-80px, 80px, -100px) rotateX(-10deg) rotateY(-20deg) scale(0.9);
-}
-75% {
-transform: translate3d(60px, -60px, 150px) rotateX(20deg) rotateY(-15deg) scale(1.05);
-}
-}
-
-.container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 50px 20px;
-position: relative;
-z-index: 1;
-transform-style: preserve-3d;
-}
-
-/* Glass with 3D depth */
-.glass {
-background: var(–glass-bg);
-backdrop-filter: blur(25px);
--webkit-backdrop-filter: blur(25px);
-border: 1px solid var(–glass-border);
-border-radius: 28px;
-box-shadow:
-0 8px 32px rgba(0, 0, 0, 0.3),
-inset 0 1px 0 rgba(255, 255, 255, 0.1);
-transform-style: preserve-3d;
-transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.glass:hover {
-transform: translateZ(20px) rotateX(2deg);
-}
-
-/* Header with 3D title */
 .header {
 text-align: center;
-margin-bottom: 70px;
-animation: slideDown3D 1.2s cubic-bezier(0.23, 1, 0.32, 1);
-transform-style: preserve-3d;
+margin-bottom: 40px;
+position: relative;
 }
 
-@keyframes slideDown3D {
-0% {
-opacity: 0;
-transform: translateY(-100px) translateZ(-200px) rotateX(-90deg);
-}
-100% {
-opacity: 1;
-transform: translateY(0) translateZ(0) rotateX(0deg);
-}
+.subtitle-tag {
+font-size: 11px;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: #7a6225;
+font-family: ‘Crimson Pro’, serif;
+font-weight: 300;
 }
 
-.header h1 {
-font-family: ‘Syne’, sans-serif;
-font-size: clamp(2.8rem, 7vw, 5rem);
-font-weight: 800;
-background: linear-gradient(135deg, var(–self-blue), var(–sofi-blue), var(–verizon-yellow), var(–capital-red));
-background-size: 200% 200%;
-animation: gradientFlow 8s ease infinite;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-margin-bottom: 15px;
-letter-spacing: -0.03em;
-text-shadow: 0 20px 60px rgba(79, 179, 246, 0.4);
-transform: translateZ(50px);
+.leaf-divider {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+margin: 14px 0;
+color: #6b8c42;
+font-size: 18px;
+letter-spacing: 8px;
 }
 
-@keyframes gradientFlow {
-0%, 100% { background-position: 0% 50%; }
-50% { background-position: 100% 50%; }
+.title {
+font-family: ‘Playfair Display’, serif;
+font-size: 34px;
+font-weight: 700;
+color: #d4a827;
+line-height: 1.3;
+margin: 10px 0;
 }
 
-.header p {
-font-size: 1.2rem;
-color: rgba(255, 255, 255, 0.85);
-font-weight: 500;
-transform: translateZ(30px);
+.byline {
+font-style: italic;
+font-size: 15px;
+color: #8fa060;
+font-family: ‘Crimson Pro’, serif;
 }
 
-/* 3D Search container */
-.search-container {
-max-width: 750px;
-margin: 0 auto 50px auto;
-animation: slideUp3D 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.2s backwards;
-transform-style: preserve-3d;
-}
-
-@keyframes slideUp3D {
-0% {
-opacity: 0;
-transform: translateY(100px) translateZ(-200px) rotateX(90deg);
-}
-100% {
-opacity: 1;
-transform: translateY(0) translateZ(0) rotateX(0deg);
-}
+/* Search Section */
+.search-section {
+margin-bottom: 40px;
 }
 
 .search-box {
-transform-style: preserve-3d;
+position: relative;
+margin-bottom: 20px;
 }
 
 .search-box input {
 width: 100%;
-padding: 22px 26px;
-font-size: 17px;
-font-family: ‘DM Sans’, sans-serif;
-background: var(–glass-bg);
-backdrop-filter: blur(25px);
-border: 2px solid var(–glass-border);
-border-radius: 18px;
-color: var(–text);
-transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-transform-style: preserve-3d;
+padding: 16px 20px;
+font-size: 16px;
+font-family: ‘Crimson Pro’, serif;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(201, 162, 39, 0.3);
+border-radius: 8px;
+color: #e8dfc4;
+transition: all 0.3s ease;
 }
 
 .search-box input::placeholder {
-color: rgba(255, 255, 255, 0.4);
+color: rgba(232, 223, 196, 0.4);
+font-style: italic;
 }
 
 .search-box input:focus {
 outline: none;
-border-color: var(–sofi-blue);
-box-shadow:
-0 0 0 4px rgba(0, 168, 225, 0.15),
-0 20px 60px rgba(79, 179, 246, 0.3);
-transform: translateZ(30px) scale(1.02);
+border-color: #c9a227;
+background: rgba(255, 255, 255, 0.08);
+box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
 }
 
 .search-box button {
 width: 100%;
-margin-top: 14px;
-padding: 20px;
-font-size: 17px;
-font-weight: 700;
-font-family: ‘Syne’, sans-serif;
-background: linear-gradient(135deg, var(–self-blue), var(–sofi-blue));
-color: white;
-border: none;
-border-radius: 18px;
-cursor: pointer;
-transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+margin-top: 12px;
+padding: 14px 20px;
+font-size: 15px;
+font-weight: 400;
+font-family: ‘Playfair Display’, serif;
+letter-spacing: 2px;
 text-transform: uppercase;
-letter-spacing: 0.08em;
-box-shadow: 0 10px 30px rgba(79, 179, 246, 0.3);
-transform-style: preserve-3d;
+background: linear-gradient(135deg, #8b6914, #c9a227);
+color: #1a1208;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
 }
 
 .search-box button:hover {
-transform: translateZ(40px) scale(1.05) rotateX(-5deg);
-box-shadow: 0 20px 50px rgba(79, 179, 246, 0.5);
+transform: translateY(-2px);
+box-shadow: 0 6px 16px rgba(201, 162, 39, 0.4);
 }
 
 .search-box button:active {
-transform: translateZ(20px) scale(1.02);
+transform: translateY(0);
 }
 
-/* 3D Tags */
+/* Tags */
 .tags {
 display: flex;
 flex-wrap: wrap;
-gap: 14px;
+gap: 10px;
 justify-content: center;
-margin-bottom: 70px;
-animation: slideUp3D 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.4s backwards;
-transform-style: preserve-3d;
-}
-
-.tag {
-padding: 14px 28px;
-background: rgba(255, 255, 255, 0.12);
-backdrop-filter: blur(25px);
-border: 1.5px solid rgba(255, 255, 255, 0.25);
-border-radius: 50px;
-font-size: 15px;
-font-weight: 600;
-cursor: pointer;
-transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-transform-style: preserve-3d;
-position: relative;
-color: rgba(255, 255, 255, 0.9);
-}
-
-.tag::before {
-content: ‘’;
-position: absolute;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-background: linear-gradient(135deg, rgba(79, 179, 246, 0.2), rgba(219, 47, 39, 0.2));
-border-radius: 50px;
-opacity: 0;
-transition: opacity 0.5s ease;
-}
-
-.tag:hover {
-border-color: var(–self-blue);
-transform: translateZ(30px) rotateX(-10deg) rotateY(5deg);
-box-shadow: 0 15px 40px rgba(79, 179, 246, 0.4);
-}
-
-.tag:hover::before {
-opacity: 1;
-}
-
-/* 3D Result card */
-.result {
-animation: revealCard3D 1s cubic-bezier(0.23, 1, 0.32, 1);
-transform-style: preserve-3d;
-}
-
-@keyframes revealCard3D {
-0% {
-opacity: 0;
-transform: translateY(100px) translateZ(-300px) rotateX(45deg);
-}
-100% {
-opacity: 1;
-transform: translateY(0) translateZ(0) rotateX(0deg);
-}
-}
-
-.result-card {
-padding: 45px;
-margin-bottom: 30px;
-transform-style: preserve-3d;
-}
-
-.result h2 {
-font-family: ‘Syne’, sans-serif;
-font-size: 3rem;
-font-weight: 800;
-background: linear-gradient(135deg, var(–self-blue), var(–capital-red), var(–verizon-yellow));
-background-size: 200% 200%;
-animation: gradientFlow 6s ease infinite;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-margin-bottom: 35px;
-text-transform: capitalize;
-letter-spacing: -0.03em;
-transform: translateZ(40px);
-}
-
-/* Root cause with 3D effect */
-.root-cause {
-padding: 35px;
-margin: 35px 0;
-background: linear-gradient(135deg, rgba(79, 179, 246, 0.08), rgba(219, 47, 39, 0.08));
-backdrop-filter: blur(25px);
-border: 1.5px solid rgba(79, 179, 246, 0.25);
-border-radius: 24px;
-border-left: 5px solid var(–self-blue);
-position: relative;
-transform-style: preserve-3d;
-transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.root-cause:hover {
-transform: translateZ(25px) rotateX(2deg);
-}
-
-.root-cause h3 {
-font-family: ‘Syne’, sans-serif;
-font-size: 1.4rem;
-font-weight: 700;
-background: linear-gradient(135deg, var(–self-blue), var(–sofi-blue));
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-margin-bottom: 18px;
-display: flex;
-align-items: center;
-gap: 12px;
-}
-
-.root-cause h3::before {
-content: ‘⚡’;
-font-size: 1.8rem;
-filter: drop-shadow(0 0 15px var(–self-blue));
-animation: pulse3D 2s infinite;
-}
-
-@keyframes pulse3D {
-0%, 100% {
-transform: scale(1) translateZ(0);
-}
-50% {
-transform: scale(1.2) translateZ(20px);
-}
-}
-
-.root-cause p {
-line-height: 1.9;
-color: var(–text-dim);
-font-size: 1.05rem;
-}
-
-/* 3D Steps */
-.steps {
-display: grid;
-gap: 22px;
-margin: 35px 0;
-transform-style: preserve-3d;
-}
-
-.step {
-padding: 28px;
-background: var(–glass-bg);
-backdrop-filter: blur(25px);
-border: 1.5px solid var(–glass-border);
-border-radius: 20px;
-border-left: 4px solid transparent;
-transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-animation: flipIn3D 0.8s cubic-bezier(0.23, 1, 0.32, 1) backwards;
-transform-style: preserve-3d;
-position: relative;
-}
-
-@keyframes flipIn3D {
-0% {
-opacity: 0;
-transform: translateX(-100px) translateZ(-200px) rotateY(-90deg);
-}
-100% {
-opacity: 1;
-transform: translateX(0) translateZ(0) rotateY(0deg);
-}
-}
-
-.step:nth-child(1) {
-animation-delay: 0.1s;
-border-left-color: var(–self-blue);
-}
-.step:nth-child(2) {
-animation-delay: 0.2s;
-border-left-color: var(–sofi-blue);
-}
-.step:nth-child(3) {
-animation-delay: 0.3s;
-border-left-color: var(–capital-red);
-}
-.step:nth-child(4) {
-animation-delay: 0.4s;
-border-left-color: var(–adp-red);
-}
-.step:nth-child(5) {
-animation-delay: 0.5s;
-border-left-color: var(–verizon-yellow);
-}
-.step:nth-child(6) {
-animation-delay: 0.6s;
-border-left-color: var(–verizon-red);
-}
-
-.step:hover {
-transform: translateX(15px) translateZ(35px) rotateY(-5deg);
-border-left-width: 6px;
-box-shadow: 0 20px 50px rgba(79, 179, 246, 0.3);
-}
-
-.step-title {
-font-family: ‘Syne’, sans-serif;
-font-size: 1.25rem;
-font-weight: 700;
-background: linear-gradient(135deg, var(–sofi-blue), var(–self-blue));
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-margin-bottom: 14px;
-display: flex;
-align-items: center;
-gap: 12px;
-}
-
-.step-title::before {
-content: ‘→’;
-font-size: 1.6rem;
-background: linear-gradient(135deg, var(–capital-red), var(–verizon-yellow));
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-animation: slideArrow 2s infinite;
-}
-
-@keyframes slideArrow {
-0%, 100% { transform: translateX(0); }
-50% { transform: translateX(10px); }
-}
-
-.step-body {
-line-height: 1.8;
-color: var(–text-dim);
-font-size: 1.02rem;
-}
-
-/* Safety warning */
-.safety {
-padding: 30px;
-margin-top: 35px;
-background: linear-gradient(135deg, rgba(238, 0, 0, 0.08), rgba(255, 210, 0, 0.08));
-backdrop-filter: blur(25px);
-border: 1.5px solid rgba(238, 0, 0, 0.3);
-border-radius: 20px;
-border-left: 5px solid var(–verizon-red);
-line-height: 1.85;
-color: rgba(255, 255, 255, 0.95);
-font-size: 1.02rem;
-transform-style: preserve-3d;
-transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.safety:hover {
-transform: translateZ(20px) rotateX(2deg);
-}
-
-.safety::before {
-content: ‘⚠️ Important:’;
-display: block;
-font-family: ‘Syne’, sans-serif;
-font-weight: 700;
-font-size: 1.2rem;
-background: linear-gradient(135deg, var(–verizon-red), var(–verizon-yellow));
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-margin-bottom: 12px;
-}
-
-/* Badge */
-.badge {
-display: inline-block;
-padding: 10px 20px;
-margin-top: 25px;
-background: linear-gradient(135deg, rgba(79, 179, 246, 0.15), rgba(0, 168, 225, 0.15));
-border: 1.5px solid rgba(79, 179, 246, 0.4);
-border-radius: 50px;
-font-size: 13px;
-font-weight: 700;
-letter-spacing: 0.06em;
-text-transform: uppercase;
-background: linear-gradient(135deg, var(–self-blue), var(–sofi-blue));
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-transform-style: preserve-3d;
-transition: transform 0.4s ease;
-}
-
-.badge:hover {
-transform: translateZ(15px) scale(1.05);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-.container {
-padding: 30px 20px;
-}
-
-.header {
-margin-bottom: 50px;
-}
-
-.header h1 {
-font-size: 3rem;
-margin-bottom: 20px;
-}
-
-.header p {
-font-size: 1.1rem;
-}
-
-.result-card {
-padding: 30px 24px;
-}
-
-.result h2 {
-font-size: 2.2rem;
-}
-
-.tags {
-gap: 12px;
-margin-bottom: 50px;
-}
-
-.tag {
-padding: 12px 24px;
-font-size: 14px;
-}
-
-.step {
-padding: 24px 20px;
-}
-
-.search-container {
 margin-bottom: 40px;
 }
 
-body {
-perspective: 1000px;
+.tag {
+padding: 10px 20px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(201, 162, 39, 0.25);
+border-radius: 20px;
+font-size: 14px;
+font-family: ‘Crimson Pro’, serif;
+color: #c9a227;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.tag:hover {
+background: rgba(201, 162, 39, 0.1);
+border-color: #c9a227;
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(201, 162, 39, 0.2);
+}
+
+/* Section Styling */
+.section {
+margin-bottom: 44px;
+position: relative;
+}
+
+.section-heading {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+color: #c9a227;
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.section-heading::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, rgba(201,162,39,0.5), transparent);
+}
+
+.sebi-voice {
+font-size: 17px;
+line-height: 1.85;
+color: #d8cead;
+font-weight: 300;
+}
+
+.sebi-voice em {
+color: #a8c470;
+font-style: italic;
+}
+
+.sebi-voice strong {
+color: #e8d48a;
+font-weight: 400;
+}
+
+.pull-quote {
+border-left: 3px solid #6b8c42;
+margin: 28px 0;
+padding: 16px 24px;
+background: rgba(107, 140, 66, 0.07);
+border-radius: 0 6px 6px 0;
+font-style: italic;
+font-size: 18px;
+color: #b8d490;
+line-height: 1.7;
+}
+
+/* Steps */
+.steps {
+display: grid;
+gap: 16px;
+margin: 24px 0;
+}
+
+.step {
+background: rgba(255,255,255,0.03);
+border: 1px solid rgba(201,162,39,0.2);
+border-radius: 8px;
+padding: 18px 20px;
+position: relative;
+overflow: hidden;
+border-left: 3px solid #6b8c42;
+}
+
+.step-title {
+font-family: ‘Playfair Display’, serif;
+color: #c9a227;
+font-size: 16px;
+margin-bottom: 8px;
+font-weight: 600;
+}
+
+.step-body {
+font-size: 15px;
+color: #d8cead;
+line-height: 1.7;
+}
+
+.warning-box {
+background: rgba(180, 100, 30, 0.1);
+border: 1px solid rgba(180, 100, 30, 0.35);
+border-radius: 6px;
+padding: 14px 18px;
+font-size: 13px;
+color: #b08050;
+line-height: 1.6;
+margin-top: 44px;
+text-align: center;
+}
+
+@media (max-width: 600px) {
+.scroll-body {
+padding: 36px 28px 44px;
+}
+
+.title {
+font-size: 26px;
+}
+
+.tag {
+padding: 8px 16px;
+font-size: 13px;
 }
 }
 </style>
@@ -592,122 +324,190 @@ perspective: 1000px;
 </head>
 <body>
 
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
+<div class="root">
+  <div class="scroll">
+    <div class="scroll-top"></div>
+    <div class="scroll-body">
+      <div class="watermark">✦</div>
 
-<div class="container">
+```
   <div class="header">
-    <h1>🌿 Sebi Codex</h1>
-    <p>The Truth They Don't Want You to Know</p>
+    <div class="subtitle-tag">Ancient Wisdom from</div>
+    <div class="leaf-divider">✦ ✦ ✦</div>
+    <h1 class="title">Dr. Sebi<br>The Alkaline Codex</h1>
+    <div class="leaf-divider">⬥ ⬥ ⬥</div>
+    <div class="byline">The Truth They Don't Want You to Know</div>
   </div>
 
-  <div class="search-container">
+  <div class="search-section">
     <div class="search-box">
       <input 
         id="search" 
         type="text"
-        placeholder="Search any condition for the REAL truth..." 
+        placeholder="Search any condition for the truth..." 
         onkeypress="if(event.key==='Enter') handleSearch()"
       />
-      <button onclick="handleSearch()">Reveal Truth</button>
+      <button onclick="handleSearch()">Reveal Protocol</button>
+    </div>
+    
+    <div class="tags">
+      <div class="tag" onclick="searchFor('diabetes')">Diabetes</div>
+      <div class="tag" onclick="searchFor('hypertension')">Hypertension</div>
+      <div class="tag" onclick="searchFor('inflammation')">Inflammation</div>
+      <div class="tag" onclick="searchFor('arthritis')">Arthritis</div>
+      <div class="tag" onclick="searchFor('anemia')">Anemia</div>
+      <div class="tag" onclick="searchFor('headache')">Headache</div>
     </div>
   </div>
 
-  <div class="tags">
-    <div class="tag" onclick="searchFor('diabetes')">Diabetes</div>
-    <div class="tag" onclick="searchFor('hypertension')">Hypertension</div>
-    <div class="tag" onclick="searchFor('inflammation')">Inflammation</div>
-    <div class="tag" onclick="searchFor('arthritis')">Arthritis</div>
-    <div class="tag" onclick="searchFor('anemia')">Anemia</div>
-    <div class="tag" onclick="searchFor('headache')">Headache</div>
-  </div>
+  <div id="content"></div>
 
-  <div id="result"></div>
+  <div class="warning-box">
+    ⚠ For educational & research purposes only. This document reflects Dr. Sebi's traditional teachings and philosophy. It is not a substitute for medical diagnosis or treatment.
+  </div>
+</div>
+<div class="scroll-bottom"></div>
+```
+
+  </div>
 </div>
 
 <script>
-const DB = [
-  {
-    name: "headache",
-    rc: "A headache is mucus. That pain you feel? That's your body screaming because you've been eating dead, acid-forming foods that created mucus in your brain. The body is electric, and you've been putting the wrong voltage in. Your nervous system is clogged with pus from dairy, meat, and all these hybrid vegetables they created in laboratories. They didn't come from nature - they came from man's greed. Nature didn't make seedless grapes and seedless watermelons. Those are hybrids. And hybrids create mucus. You can't feed the African body with European food and expect to be well.",
+const DB = {
+  diabetes: {
+    intro: `They come to me and say — "Dr. Sebi, I have diabetes. The doctor says my blood sugar is too high." And I say: <strong>there is no such thing as diabetes.</strong> That is a name they gave you so they can sell you insulin for the rest of your life. What you have is a <em>clogged pancreas.</em> Your pancreas is suffocating under layers of MUCUS from eating STARCH — potatoes, rice, bread, pasta. <strong>Starch becomes sugar. Sugar becomes acid. Acid creates mucus. Mucus blocks the organ.</strong>`,
+    
+    quote: `"The body does not make mistakes. You have been eating against your genetic structure. The African body comes from the tropics — our food is FRUIT, not European starch. You reverse diabetes by removing the obstruction."`,
+    
+    body: `The Europeans needed starch to survive their cold winters. Dense foods. Heavy foods. But you? Your ancestors ate from trees, from vines, from the earth in warm climates. When you eat starch every day, your body says <em>"I do not recognize this."</em> It creates mucus to protect itself — and that mucus clogs the pancreas.
+
+They told you it's genetic. They told you it's chronic. They told you you'll need medication forever. <strong>All lies.</strong> Your ancestors did not have diabetes. They ate electric foods, drank from springs, lived long lives. You can reverse this — but only if you stop trusting their system and start trusting NATURE.`,
+    
     steps: [
-      { t: "Stop Eating Hybrid Foods Immediately", b: "No carrots, no garlic, no beets, no spinach. These are all hybrids made by the Europeans. They have no electrical affinity with the African genome. Eat what came from nature - seeded fruits, wild greens like amaranth and dandelion. If it doesn't have seeds, it's not electric." },
-      { t: "Spring Water Only - No Tap Water", b: "Drink 1 gallon of spring water daily. Not purified, not distilled, not alkaline water from a machine - SPRING water. Add key limes (not regular limes) if you want. Your brain is 80% water. When you're dehydrated, that's when the mucus hardens and you get pain." },
-      { t: "Feed Your Brain Electricity", b: "Consume iron-rich greens - kale, watercress, turnip greens, mustard greens. Your brain needs IRON, not the iron they put in cereals. Electric plant iron. The kind that comes from the earth. Sea moss is the most electric food on the planet - 102 minerals." },
-      { t: "Cleanse With African Herbs", b: "Elderberry, burdock root, sarsaparilla - these herbs pull the mucus out. They clean your blood. They clean your lymphatic system. The lymph is the sewer system of the body, and yours is backed up from years of eating pork, chicken, beef, cheese, and all that acid." }
+      { t: "Remove ALL Starch From Your Life", b: "No rice, no potatoes, no wheat, no bread, no pasta, no oats, no yams. These foods are DEAD. They have no electrical energy. Starch is the #1 enemy of the African body. It creates thick, sticky mucus that clogs every organ you have." },
+      { t: "Eat ONLY Electric Foods", b: "Amaranth, quinoa, wild rice, teff, fonio, spelt, kamut, rye. These are the REAL grains. But your main food should be FRUIT. Seeded grapes, mangoes, berries, melons, papayas. The body is alkaline by design — stop making it acidic with dead food." },
+      { t: "Cleanse the Pancreas Immediately", b: "Chaparral cleanses the pancreas. Contribo from Jamaica strengthens it. Dandelion and burdock root pull the mucus out. Drink these as teas every single day until your body is clean." },
+      { t: "No Seedless Anything", b: "If it doesn't have seeds, it's a HYBRID. It's not natural. It's made in a laboratory. God didn't make seedless watermelons — Monsanto did. Your body doesn't recognize it." },
+      { t: "Understand You've Been Lied To", b: "They told you diabetes is genetic. They told you it's chronic. They told you you'll need medication forever. All lies. You can reverse this — but only if you stop trusting their system and start trusting NATURE." }
     ],
-    safety: "The body heals itself when you stop poisoning it. But if something is seriously wrong, do what you need to do. Just know that Western medicine treats symptoms, not causes. They give you a pill to mask the pain - I'm telling you how to remove the pain permanently by removing the cause: MUCUS."
+    
+    safety: `If you're on insulin, don't just stop taking it — that's dangerous. But as you clean your body with electric foods and herbs, your need for it will decrease. Eventually, your pancreas will wake back up. It's been asleep under mucus for years.`
   },
-  {
-    name: "diabetes",
-    rc: "There is no such thing as diabetes. That's a name they gave to a condition so they could sell you insulin for the rest of your life. What they call diabetes is simply your pancreas being CLOGGED with mucus from eating starch. You've been eating potatoes, rice, bread, pasta - all STARCH. Starch turns into sugar, sugar turns into acid, acid creates mucus, and mucus blocks the pancreas from doing its job. The Europeans eat starch because their climate is cold - they needed dense foods to survive winters. But the African body? We come from the tropics. Our food is FRUIT. When you eat against your genetic structure, you create disease. They gave you a disease NAME so you'd accept it as normal. It's not normal. It's a business. You're a customer, not a patient.",
+  
+  hypertension: {
+    intro: `High blood pressure? Your blood is THICK. Why is it thick? Because you've been eating MEAT. You've been eating DAIRY. You've been eating SALT — that table salt they sell you that came from a mine, not the ocean. Your blood is supposed to flow like water, but it's flowing like syrup because it's full of fat, cholesterol, and mucus. The heart is a PUMP. When you make the blood thick, the pump has to work harder. <strong>That's all high blood pressure is — a pump working overtime because you clogged the system.</strong>`,
+    
+    quote: `"They want to give you pills to 'manage' it. Manage what? The problem is still there. They're just masking it so you can keep eating poison and not die immediately. That's not healing — that's maintenance."`,
+    
+    body: `Meat is ACID. It rots in your intestines for 72 hours creating putrefaction and pus. That pus goes into your bloodstream. Your blood gets thick. Your pressure goes up. Simple.
+
+That white salt in your cabinet? Poison. It came from a MINE. It's not food — it's a chemical. The body needs SODIUM, not SALT. Get your sodium from celery, seaweed, and greens. <em>That's electric sodium — not that dead rock sodium.</em>`,
+    
     steps: [
-      { t: "Remove ALL Starch From Your Life", b: "No rice, no potatoes, no wheat, no bread, no pasta, no oats, no yams. These foods are DEAD. They have no electrical energy. Starch is the #1 enemy of the African body. It creates thick, sticky mucus that clogs every organ you have. Your pancreas can't breathe under all that mucus." },
-      { t: "Eat ONLY Electric Foods", b: "Amaranth, quinoa, wild rice, teff, fonio, spelt, kamut, rye. These are the REAL grains, not that hybrid nonsense. But your main food should be FRUIT. Seeded grapes, mangoes, berries, melons, papayas. The body is alkaline by design, acidic by function. Stop making it acidic with dead food." },
-      { t: "Cleanse the Pancreas Immediately", b: "Chaparral is a powerful desert herb that cleanses the pancreas. Contribo from Jamaica strengthens it. Dandelion and burdock root pull the mucus out of your organs. Drink these as teas every single day until your body is clean." },
-      { t: "No Seedless Anything", b: "If it doesn't have seeds, it's a HYBRID. It's not natural. It's made in a laboratory. God didn't make seedless watermelons - Monsanto did. Your body doesn't recognize it. It creates mucus trying to expel it because it knows it's foreign." },
-      { t: "Understand You've Been Lied To", b: "They told you diabetes is genetic. They told you it's chronic. They told you you'll need medication forever. All lies. Your ancestors didn't have diabetes. They ate from the earth, drank from springs, and lived long lives. You can reverse this - but only if you stop trusting their system and start trusting NATURE." }
+      { t: "Stop Eating Anything With a Face", b: "No chicken, no beef, no pork, no fish, no turkey, no eggs. NONE of it. Meat is ACID. It rots in your intestines for 72 hours creating putrefaction and pus. That pus goes into your bloodstream." },
+      { t: "Throw Away Table Salt", b: "That white salt in your cabinet? Poison. It came from a MINE. Get your sodium from celery, seaweed, and greens. That's electric sodium — not dead rock sodium." },
+      { t: "Flood Your System With Greens", b: "Kale, dandelion greens, watercress, arugula, turnip greens — EAT THEM RAW. These greens are full of chlorophyll. Chlorophyll is liquid OXYGEN. It thins your blood naturally." },
+      { t: "Cleanse With Herbs Daily", b: "Hawthorn berry strengthens the heart muscle. Burdock root cleans the blood. Elderberry purifies the lymphatic system. Sarsaparilla is the best blood cleanser on earth." },
+      { t: "Drink Only Spring Water", b: "1 gallon a day, MINIMUM. Spring water. Not tap water with fluoride and chlorine. SPRING water. Add key limes if you want. Water thins the blood. Dehydration thickens it." }
     ],
-    safety: "If you're on insulin, don't just stop taking it - that's dangerous. But as you clean your body with electric foods and herbs, your need for it will decrease. Monitor your levels. Eventually, your pancreas will wake back up. It's been asleep under mucus for years. Clean the mucus, wake up the organ."
+    
+    safety: `If your pressure is dangerously high right now, do what you need to do. Take the medicine if you have to. But understand: that pill is not fixing anything. As you clean your body with herbs and electric food, your pressure will drop NATURALLY.`
   },
-  {
-    name: "hypertension",
-    rc: "High blood pressure? Your blood is THICK. Why is it thick? Because you've been eating MEAT. You've been eating DAIRY. You've been eating SALT - that table salt they sell you that came from a mine, not the ocean. Your blood is supposed to flow like water, but it's flowing like syrup because it's full of fat, cholesterol, and mucus. The heart is a PUMP. When you make the blood thick, the pump has to work harder. That's all high blood pressure is - a pump working overtime because you clogged the system. They want to give you pills to 'manage' it. Manage what? The problem is still there. They're just masking it so you can keep eating poison and not die immediately. That's not healing - that's maintenance. You're maintaining disease so pharmaceutical companies can maintain profit.",
+  
+  inflammation: {
+    intro: `Inflammation is just another fancy word for MUCUS and ACID build-up. The medical industry loves big words because it makes you think the problem is complicated. It's not complicated. You're eating ACID — your body responds with MUCUS to protect itself. That mucus hardens, creates pressure, and they call it 'inflammation.' <strong>The body is INTELLIGENT. It's trying to save you from yourself.</strong>`,
+    
+    quote: `"After years of eating poison, the mucus is everywhere — joints, organs, blood vessels. That's inflammation. You created it by eating against nature. You reverse it by eating WITH nature."`,
+    
+    body: `All meat, all dairy, all sugar, all alcohol, all caffeine, all fried food, all processed food — these are DEAD. They create DEATH inside you. <em>Mucus is decay. You're literally rotting from the inside while you're still alive.</em>
+
+They WANT you inflamed. They WANT you sick. A healthy person is a lost customer. <strong>Inflammation leads to medication, leads to MORE medication for side effects, leads to dependency, leads to profit.</strong> You're worth more to them sick than healthy. Wake up.`,
+    
     steps: [
-      { t: "Stop Eating Anything With a Face", b: "No chicken, no beef, no pork, no fish, no turkey, no eggs. NONE of it. Meat is ACID. It rots in your intestines for 72 hours creating putrefaction and pus. That pus goes into your bloodstream. Your blood gets thick. Your pressure goes up. Simple." },
-      { t: "Throw Away Table Salt", b: "That white salt in your cabinet? Poison. It came from a MINE. It's not food - it's a chemical. Sea salt is better, but even that should be minimal. The body needs SODIUM, not SALT. Get your sodium from celery, seaweed, and greens. That's electric sodium - not that dead rock sodium." },
-      { t: "Flood Your System With Greens", b: "Kale, dandelion greens, watercress, arugula, turnip greens - EAT THEM RAW. These greens are full of chlorophyll. Chlorophyll is liquid OXYGEN. It thins your blood naturally. It alkalizes your blood. It cleans your blood. Your blood will go from syrup to water in weeks." },
-      { t: "Cleanse With Herbs Daily", b: "Hawthorn berry strengthens the heart muscle. Burdock root cleans the blood. Elderberry purifies the lymphatic system. Sarsaparilla is the best blood cleanser on earth. Make teas. Drink them every day. Your arteries are clogged with plaque from animal fat - these herbs dissolve it." },
-      { t: "Drink Only Spring Water", b: "1 gallon a day, MINIMUM. Spring water. Not tap water with fluoride and chlorine. Not bottled 'purified' water that's been stripped of minerals. SPRING water. Add key limes if you want - they're electric and alkaline. Water thins the blood. Dehydration thickens it." }
+      { t: "Eliminate Every Acidic Food You Love", b: "All meat, all dairy, all sugar, all alcohol, all caffeine, all fried food. I know that's your whole diet. But that's exactly WHY you're inflamed. Those foods are DEAD." },
+      { t: "Eat Only From the Nutritional Guide", b: "Fruits with seeds, wild greens, ancient grains, nuts, sea vegetables. These foods are ELECTRIC. They're ALIVE. They're ALKALINE. When you put electricity in the body, mucus cannot exist." },
+      { t: "Use Herbs That Pull Mucus Out", b: "Burdock root, sarsaparilla, yellow dock, chaparral — these are DEEP CLEANERS. They go into your cells and pull the mucus out. Irish sea moss rebuilds cells after the mucus is gone." },
+      { t: "Fast to Let the Body Heal", b: "The body uses 80% of its energy digesting food. When you STOP eating, that energy goes to HEALING. Fast on fruit juices. Fast on herbal teas. Give your body a break." },
+      { t: "Understand the Agenda", b: "They WANT you inflamed. They WANT you sick. A healthy person is a lost customer. You're worth more to them sick than healthy. Wake up." }
     ],
-    safety: "If your pressure is dangerously high right now, do what you need to do to not stroke out. Take the medicine if you have to. But understand: that pill is not fixing anything. It's controlling a symptom while the cause remains. As you clean your body with herbs and electric food, your pressure will drop NATURALLY. Then you won't need the pill. The body heals itself when you remove the obstruction."
+    
+    safety: `If you have severe inflammation right now, do what you need to survive. But know that anti-inflammatory pills are just turning off your body's alarm system while the fire still burns. Put out the fire with alkaline foods and herbs.`
   },
-  {
-    name: "inflammation",
-    rc: "Inflammation is just another fancy word for MUCUS and ACID build-up. The medical industry loves big words because it makes you think the problem is complicated. It's not complicated. You're eating ACID - your body responds with MUCUS to protect itself. That mucus hardens, creates pressure, and they call it 'inflammation.' The body is INTELLIGENT. It's trying to save you from yourself. Every time you eat fried chicken, cheese pizza, or a hamburger, your body says 'this is poison' and creates mucus as a barrier. After years of this, the mucus is everywhere - joints, organs, blood vessels. That's inflammation. You created it by eating against nature. You can reverse it by eating WITH nature. But they won't tell you that because there's no money in a cure - only in 'management.'",
+  
+  arthritis: {
+    intro: `Arthritis is CALCIUM DEPOSITS in your joints from drinking MILK and eating CHEESE. They told you dairy gives you strong bones — that's the BIGGEST LIE in nutrition history. <strong>Cows don't drink milk after they're weaned — why should you?</strong> You're drinking ANOTHER SPECIES' milk designed for a 500-pound calf. The calcium doesn't go to your bones — it goes to your JOINTS and HARDENS.`,
+    
+    quote: `"They give you pills for the pain. Not to REMOVE the calcium — just to mask the pain so you can keep drinking milk and making it worse. Your suffering is their PROFIT."`,
+    
+    body: `The joints are where the body stores excess ACID when it can't eliminate it fast enough. Those joints are full of PUS, MUCUS, and HARDENED CALCIUM. Clean it out and arthritis disappears.
+
+Meat creates uric acid. That acid crystallizes in joints. Nightshades (tomatoes, peppers, eggplant) contain solanine — a toxic alkaloid that attacks joints. <em>The body is not designed to process dead animals.</em> It rots and creates POISON that settles in your joints.`,
+    
     steps: [
-      { t: "Eliminate Every Acidic Food You Love", b: "All meat, all dairy, all sugar, all alcohol, all caffeine, all fried food, all processed food. I know that's your whole diet. I know that's everything you enjoy eating. But that's exactly WHY you're inflamed. Those foods are DEAD. They create DEATH inside you. Mucus is decay. You're literally rotting from the inside while you're still alive." },
-      { t: "Eat Only From the Nutritional Guide", b: "Fruits with seeds, wild greens, ancient grains, nuts, sea vegetables. These foods are ELECTRIC. They're ALIVE. They're ALKALINE. When you put electricity in the body, mucus cannot exist. Alkalinity dissolves acid. It's chemistry. The body is alkaline by design - stop making it acidic by choice." },
-      { t: "Use Herbs That Pull Mucus Out", b: "Burdock root, sarsaparilla, yellow dock, chaparral - these are DEEP CLEANERS. They go into your cells and pull the mucus out. You'll see it come out when you go to the bathroom. It's disgusting. But that's what's been inside you. Irish sea moss rebuilds cells after the mucus is gone - it has every mineral the body needs." },
-      { t: "Fast to Let the Body Heal", b: "The body uses 80% of its energy digesting food. When you STOP eating (fast), that energy goes to HEALING. Fast on fruit juices. Fast on herbal teas. Give your body a break from processing dead animals and let it clean house. You'll feel worse before you feel better - that's the mucus leaving. Push through." },
-      { t: "Understand the Agenda", b: "They WANT you inflamed. They WANT you sick. A healthy person is a lost customer. Inflammation leads to arthritis, leads to pain, leads to medication, leads to MORE medication for side effects, leads to dependency, leads to profit. You're worth more to them sick than healthy. Wake up." }
+      { t: "Never Touch Dairy Again", b: "No milk, no cheese, no yogurt, no butter, NOTHING. Dairy is MUCUS. It goes into your joints and HARDENS. That hardness is what they call arthritis." },
+      { t: "Stop Eating Nightshades Immediately", b: "Tomatoes, bell peppers, eggplant, white potatoes — all NIGHTSHADES. They contain SOLANINE, a toxic alkaloid that attacks the JOINTS. Your spaghetti sauce is destroying your joints." },
+      { t: "Remove ALL Meat From Your Diet", b: "Meat is ACID. Uric acid builds up in joints from eating animal flesh. That acid crystallizes and creates pain. Gout is just arthritis from too much uric acid." },
+      { t: "Eat Only Alkaline Plant Foods", b: "Leafy greens, seeded fruits, alkaline grains (amaranth, quinoa, wild rice), nuts, seeds. These foods DISSOLVE acid. They PULL calcium deposits out. You'll feel the difference in WEEKS." },
+      { t: "Cleanse Joints With Specific Herbs", b: "Burdock root dissolves calcium deposits. Sarsaparilla is the KING for removing uric acid. Chaparral cleans EVERYTHING. Make teas and drink them every single day." },
+      { t: "Move Your Body Even Though It Hurts", b: "I know it hurts. But if you don't move, the joints will FREEZE. Walk. Stretch. Movement pushes lymphatic fluid through joints, which carries waste OUT." }
     ],
-    safety: "If you have severe inflammation right now, your body is in crisis. Do what you need to survive this moment. But know that anti-inflammatory pills are just turning off your body's alarm system while the fire still burns. The alarm isn't the problem - the FIRE is. Put out the fire with alkaline foods and herbs, not pills."
+    
+    safety: `If your joints are severely damaged, take the anti-inflammatory pills to get through the day. But understand: that pill is doing NOTHING to heal you. If you want REAL healing, you have to CHANGE.`
   },
-  {
-    name: "anemia",
-    rc: "They told you you need to eat red meat for iron, didn't they? That's a LIE. The strongest animals on earth - elephants, gorillas, horses, oxen - eat PLANTS and they have more strength and blood than any carnivore. You know why? Because PLANT IRON is ELECTRIC. It's alive. It has CARBON in it. The iron in meat is DEAD. It's oxidized. It's RUST. You're eating rust and wondering why you're tired. The body can't USE dead iron - it just stores it and creates MORE problems. Real iron comes from GREENS. From the EARTH. That's magnetic iron. Electric iron. The iron your CELLS can actually absorb. But they want you eating steak because Big Agriculture and Big Pharma work together. Keep you sick, keep you buying. You're not anemic because you need more meat - you're anemic because your body is full of MUCUS that's blocking iron absorption. Clean the mucus, the iron gets through. It's that simple.",
+  
+  anemia: {
+    intro: `They told you you need to eat red meat for iron, didn't they? <strong>That's a LIE.</strong> The strongest animals on earth — elephants, gorillas, horses, oxen — eat PLANTS and have more strength than any carnivore. Because PLANT IRON is ELECTRIC. It's alive. <em>The iron in meat is DEAD. It's oxidized. It's RUST.</em> You're eating rust and wondering why you're tired.`,
+    
+    quote: `"Real iron comes from GREENS. From the EARTH. That's magnetic iron. Electric iron. The iron your CELLS can actually absorb. Big Agriculture and Big Pharma want you eating steak. Keep you sick, keep you buying."`,
+    
+    body: `You're not anemic because you need more meat — you're anemic because your body is full of MUCUS blocking iron absorption. Clean the mucus, the iron gets through. It's that simple.
+
+Blood tests lie. They test for ferritin, which is STORED iron — the rusty kind your body COULDN'T use. <strong>Don't let them scare you with numbers. Focus on how you FEEL.</strong> As you eat electric foods and clean the mucus, your REAL iron levels will rise naturally.`,
+    
     steps: [
-      { t: "Stop Eating Dead Iron", b: "No more red meat, no liver, no blood sausage, none of that foolishness they told you to eat. That iron creates OXIDATION in your body. Oxidation is RUST. You're literally rusting from the inside. The strongest people I've ever met eat PLANTS. That's all my people ate in Africa before colonization - and they built pyramids." },
-      { t: "Flood Your Body With Electric Iron", b: "Amaranth greens, kale, watercress, dandelion greens, turnip greens, lettuce (real lettuce, not iceberg), chickpeas. These have LIVING iron with carbon attached to it. Your cells recognize it. It goes straight into your blood and starts building hemoglobin immediately. Eat these RAW whenever possible." },
-      { t: "Pair Iron With Vitamin C", b: "Your body absorbs iron better when you eat it with vitamin C. Oranges, mangoes, bell peppers, tomatoes - wait, no, NOT tomatoes. Tomatoes are a HYBRID. They're acidic and cause mucus. Stick with oranges, mangoes, and actual bell peppers if you can find non-hybrid ones. Better yet, just eat the greens - they have everything already." },
-      { t: "Use Iron-Building Herbs", b: "Yellow dock root is the KING of iron herbs. Nettle leaf. Burdock root. These herbs are full of bio-available iron that your body actually WANTS. Make teas from them. Drink them daily. You'll feel your energy come back in DAYS, not weeks." },
-      { t: "Clean Your Intestines", b: "If your intestines are clogged with mucus from years of eating meat, dairy, and starch, you could eat all the iron in the world and still be anemic because it can't GET ABSORBED. The mucus is blocking it. Use Cascara Sagrada or Rhubarb root to clean your colon out. Once the pathway is clear, the iron gets through." }
+      { t: "Stop Eating Dead Iron", b: "No more red meat, no liver, no blood sausage. That iron creates OXIDATION in your body. Oxidation is RUST. You're literally rusting from the inside." },
+      { t: "Flood Your Body With Electric Iron", b: "Amaranth greens, kale, watercress, dandelion greens, turnip greens, chickpeas. These have LIVING iron. Your cells recognize it. It goes straight into your blood and starts building hemoglobin." },
+      { t: "Pair Iron With Vitamin C", b: "Your body absorbs iron better with vitamin C. Oranges, mangoes. Better yet, just eat the greens — they have everything already." },
+      { t: "Use Iron-Building Herbs", b: "Yellow dock root is the KING of iron herbs. Nettle leaf. Burdock root. Make teas from them. Drink daily. You'll feel your energy come back in DAYS." },
+      { t: "Clean Your Intestines", b: "If your intestines are clogged with mucus, iron can't GET ABSORBED. Use Cascara Sagrada or Rhubarb root to clean your colon. Once the pathway is clear, the iron gets through." }
     ],
-    safety: "Blood tests lie. They test for ferritin, which is STORED iron - the rusty kind your body COULDN'T use so it stored it. That's not the same as USABLE iron in your blood. Don't let them scare you with numbers. Focus on how you FEEL. As you eat electric foods and clean the mucus, your REAL iron levels will rise naturally. The body knows what to do - you've just been interrupting it with bad information."
+    
+    safety: `Blood tests test for STORED iron your body couldn't use. Don't let them scare you with numbers. Focus on how you FEEL. As you eat electric foods and clean the mucus, your iron levels will rise naturally.`
   },
-  {
-    name: "arthritis",
-    rc: "Arthritis is CALCIUM DEPOSITS in your joints from drinking MILK and eating CHEESE. They told you dairy gives you strong bones - that's the BIGGEST LIE in nutrition history. Cows don't drink milk after they're weaned - why should you? And you're drinking ANOTHER SPECIES' milk designed for a 500-pound calf to grow into a 2,000-pound cow. You think that's for humans? Your body doesn't recognize it. It says 'this is foreign' and tries to use it anyway. The calcium doesn't go to your bones - it goes to your JOINTS and HARDENS. Now you can't move. Now you're in pain. And what do they give you? Pills for the pain. Not to REMOVE the calcium - just to mask the pain so you can keep drinking milk and making it worse. You're a CUSTOMER. Your suffering is their PROFIT. Arthritis isn't a disease - it's your body SCREAMING at you to stop poisoning it. The joints are where the body stores excess ACID when it can't eliminate it fast enough. Those joints are full of PUS, MUCUS, and HARDENED CALCIUM. Clean it out and the arthritis disappears. But they'll never tell you that.",
+  
+  headache: {
+    intro: `A headache is mucus. That pain you feel? That's your body screaming because you've been eating dead, acid-forming foods that created mucus in your brain. <strong>The body is electric, and you've been putting the wrong voltage in.</strong> Your nervous system is clogged with pus from dairy, meat, and hybrid vegetables they created in laboratories. <em>Nature didn't make seedless grapes. Those are hybrids. And hybrids create mucus.</em>`,
+    
+    quote: `"You can't feed the African body with European food and expect to be well. Carrots, garlic, beets, spinach — all hybrids made by the Europeans. They have no electrical affinity with the African genome."`,
+    
+    body: `Your brain is 80% water. When you're dehydrated, that's when the mucus hardens and you get pain. Drink spring water daily. Not purified, not distilled — SPRING water. Add key limes if you want.
+
+Your brain needs IRON. Electric plant iron. The kind from the earth. Sea moss is the most electric food on the planet — 102 minerals. <strong>The lymph is the sewer system of the body, and yours is backed up from years of eating pork, chicken, beef, cheese, and acid.</strong>`,
+    
     steps: [
-      { t: "Never Touch Dairy Again", b: "No milk, no cheese, no yogurt, no butter, no ice cream, no cream cheese, no sour cream, NOTHING. Dairy is MUCUS. Thick, sticky, acidic MUCUS that your body can't break down. It goes into your joints and HARDENS. That hardness is what they call arthritis. Stop putting it in and the hardness dissolves. Keep putting it in and you'll be crippled." },
-      { t: "Stop Eating Nightshades Immediately", b: "Tomatoes, bell peppers, eggplant, white potatoes - all NIGHTSHADES. They're part of the SOLANACEAE family, which means they contain SOLANINE, a toxic alkaloid that attacks the JOINTS. Dr. Sebi was very clear: nightshades create inflammation in the musculoskeletal system. You think your spaghetti sauce is innocent? It's destroying your joints." },
-      { t: "Remove ALL Meat From Your Diet", b: "Meat is ACID. Uric acid builds up in the joints from eating animal flesh. That uric acid crystallizes and creates the pain you feel. Gout is just arthritis caused by too much uric acid from eating too much meat. The body is not designed to process dead animals. It rots in your intestines and creates POISON that settles in your weakest areas - for you, that's your joints." },
-      { t: "Eat Only Alkaline Plant Foods", b: "Leafy greens, seeded fruits, alkaline grains (amaranth, quinoa, wild rice, fonio, teff, spelt, kamut, rye), nuts, seeds. These foods DISSOLVE acid. They PULL calcium deposits out. They ALKALIZE the joints. You'll feel the difference in WEEKS. The pain will reduce. The stiffness will ease. The body will START REPAIRING ITSELF." },
-      { t: "Cleanse Joints With Specific Herbs", b: "Burdock root is a POWERFUL joint cleanser - it dissolves calcium deposits. Sarsaparilla is the KING of all herbs for removing uric acid. Chaparral cleans EVERYTHING. Yellow dock removes toxins from joints. Make teas from these herbs and drink them every single day. The herbs go INTO the joints and pull the poison OUT. You'll urinate it out, defecate it out, sweat it out. That's healing." },
-      { t: "Move Your Body Even Though It Hurts", b: "I know it hurts. But if you don't move, the joints will FREEZE. Walk. Stretch. Swim if you can. Movement pushes lymphatic fluid through the joints, which carries waste OUT. You're not fragile - you're TOXIC. The toxins make you feel fragile. As you remove them with food and herbs, movement will get easier and easier. Stop being a victim and start being a warrior." }
+      { t: "Stop Eating Hybrid Foods Immediately", b: "No carrots, no garlic, no beets, no spinach. These are all hybrids made by Europeans. Eat what came from nature — seeded fruits, wild greens like amaranth and dandelion." },
+      { t: "Spring Water Only — No Tap Water", b: "Drink 1 gallon of spring water daily. Not purified, not distilled — SPRING water. Add key limes if you want. Your brain is 80% water. When you're dehydrated, the mucus hardens." },
+      { t: "Feed Your Brain Electricity", b: "Consume iron-rich greens — kale, watercress, turnip greens, mustard greens. Your brain needs ELECTRIC plant iron. Sea moss is the most electric food on the planet — 102 minerals." },
+      { t: "Cleanse With African Herbs", b: "Elderberry, burdock root, sarsaparilla — these herbs pull the mucus out. They clean your blood. They clean your lymphatic system. The lymph is the sewer system of the body." }
     ],
-    safety: "If your joints are so damaged that you can barely function, yes, take the anti-inflammatory pills to get through the day. But understand: that pill is doing NOTHING to heal you. It's numbing you so you can tolerate the poison you keep putting in. If you want REAL healing, you have to CHANGE. No pill can undo decades of dairy and meat. Only YOU can do that by what you choose to eat today, tomorrow, and every day forward. The body will heal when you ALLOW it to heal by removing the obstruction."
+    
+    safety: `The body heals itself when you stop poisoning it. But if something is seriously wrong, do what you need to do. Just know that Western medicine treats symptoms, not causes. I'm telling you how to remove the pain permanently by removing the cause: MUCUS.`
   }
-];
+};
 
 function searchDB(q) {
   const query = q.toLowerCase().trim();
-  return DB.filter(item =>
-    item.name.toLowerCase().includes(query) ||
-    item.rc.toLowerCase().includes(query)
-  );
+  const results = [];
+  
+  for (let key in DB) {
+    if (key.includes(query) || 
+        DB[key].intro.toLowerCase().includes(query) ||
+        DB[key].body.toLowerCase().includes(query)) {
+      results.push({ name: key, data: DB[key] });
+    }
+  }
+  
+  return results;
 }
 
 function handleSearch() {
@@ -721,18 +521,20 @@ function handleSearch() {
   const found = searchDB(q);
 
   if (found.length > 0) {
-    render(found[0]);
+    render(found[0].name, found[0].data);
   } else {
-    render({
-      name: q,
-      rc: `This condition can be addressed through Dr. Sebi's alkaline protocols. All disease is mucus. Remove the mucus by eating electric foods and the body heals itself.`,
+    const fallback = {
+      intro: `This condition can be addressed through Dr. Sebi's alkaline protocols. <strong>All disease is mucus.</strong> Remove the mucus by eating electric foods and the body heals itself.`,
+      quote: `"The body is alkaline by design, acidic by function. Stop making it acidic by choice."`,
+      body: `Search for specific protocols: diabetes, hypertension, inflammation, arthritis, anemia, headache.`,
       steps: [
         { t: "Stop Eating Acid-Forming Foods", b: "No meat, no dairy, no starch, no hybrids. These create the mucus that's causing your condition." },
         { t: "Eat Only Electric Foods", b: "Seeded fruits, wild greens, ancient grains, sea vegetables. These dissolve mucus and restore pH balance." },
         { t: "Cleanse With Herbs", b: "Burdock root, sarsaparilla, elderberry. These pull toxins from your cells and rebuild your body." }
       ],
-      safety: "For specific protocols, search conditions in the database: diabetes, hypertension, inflammation, arthritis, anemia, headache."
-    });
+      safety: `For specific protocols, search conditions in the database.`
+    };
+    render(q, fallback);
   }
 }
 
@@ -741,24 +543,30 @@ function searchFor(term) {
   handleSearch();
 }
 
-function render(data) {
-  const div = document.getElementById("result");
+function render(name, data) {
+  const content = document.getElementById("content");
   
   let html = `
-    <div class="result glass result-card">
-      <h2>${data.name}</h2>
-      
-      <div class="root-cause glass">
-        <h3>Dr. Sebi's Truth</h3>
-        <p>${data.rc}</p>
-      </div>
-      
+    <div class="section">
+      <div class="section-heading">${name.charAt(0).toUpperCase() + name.slice(1)}</div>
+      <p class="sebi-voice">${data.intro}</p>
+    </div>
+    
+    <div class="pull-quote">${data.quote}</div>
+    
+    <div class="section">
+      <div class="section-heading">What Is Really Happening</div>
+      <p class="sebi-voice" style="white-space: pre-line">${data.body}</p>
+    </div>
+    
+    <div class="section">
+      <div class="section-heading">The Protocol</div>
       <div class="steps">
   `;
   
   data.steps.forEach(step => {
     html += `
-      <div class="step glass">
+      <div class="step">
         <div class="step-title">${step.t}</div>
         <div class="step-body">${step.b}</div>
       </div>
@@ -767,17 +575,16 @@ function render(data) {
   
   html += `
       </div>
-      
-      <div class="safety glass">
-        ${data.safety}
-      </div>
-      
-      <div class="badge">Dr. Sebi's Protocol</div>
+    </div>
+    
+    <div class="section">
+      <div class="section-heading">Important Safety Notice</div>
+      <p class="sebi-voice">${data.safety}</p>
     </div>
   `;
   
-  div.innerHTML = html;
-  div.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  content.innerHTML = html;
+  content.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 </script>
 
