@@ -164,7 +164,7 @@ transform: translateZ(50px);
 
 .header p {
 font-size: 1.2rem;
-color: var(–text-dim);
+color: rgba(255, 255, 255, 0.85);
 font-weight: 500;
 transform: translateZ(30px);
 }
@@ -260,9 +260,9 @@ transform-style: preserve-3d;
 
 .tag {
 padding: 14px 28px;
-background: var(–glass-bg);
+background: rgba(255, 255, 255, 0.12);
 backdrop-filter: blur(25px);
-border: 1.5px solid var(–glass-border);
+border: 1.5px solid rgba(255, 255, 255, 0.25);
 border-radius: 50px;
 font-size: 15px;
 font-weight: 600;
@@ -270,6 +270,7 @@ cursor: pointer;
 transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 transform-style: preserve-3d;
 position: relative;
+color: rgba(255, 255, 255, 0.9);
 }
 
 .tag::before {
@@ -540,15 +541,46 @@ transform: translateZ(15px) scale(1.05);
 /* Responsive */
 @media (max-width: 768px) {
 .container {
-padding: 35px 18px;
+padding: 30px 20px;
+}
+
+.header {
+margin-bottom: 50px;
 }
 
 .header h1 {
-font-size: 2.5rem;
+font-size: 3rem;
+margin-bottom: 20px;
+}
+
+.header p {
+font-size: 1.1rem;
 }
 
 .result-card {
-padding: 32px 24px;
+padding: 30px 24px;
+}
+
+.result h2 {
+font-size: 2.2rem;
+}
+
+.tags {
+gap: 12px;
+margin-bottom: 50px;
+}
+
+.tag {
+padding: 12px 24px;
+font-size: 14px;
+}
+
+.step {
+padding: 24px 20px;
+}
+
+.search-container {
+margin-bottom: 40px;
 }
 
 body {
